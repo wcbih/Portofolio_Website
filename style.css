@@ -1,0 +1,124 @@
+/* ============================================================
+   STYLE.CSS - Tampilan website portofolio
+   Ubah warna di bagian :root (paling atas).
+   ============================================================ */
+
+:root{
+  --bg:#FFF8F3; --surface:#FFFFFF; --ink:#3D3B52; --muted:#6B6985; --line:#EADFE8;
+  --accent:#B7C9F2; --accent-ink:#2E3354; --link:#5B6FB5; --tag:#E8E1F7;
+  --pink:#FADADD; --mint:#D8F0E4; --peach:#FFE5D0; --lav:#E8E1F7; --sky:#DCEBFA;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --side:15rem;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* Layout: sidebar + content */
+.shell{display:grid;grid-template-columns:var(--side) 1fr;max-width:76rem;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:2.5rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.logo{font:800 1.5rem var(--head);text-decoration:none;color:var(--ink)}
+.side nav{display:flex;flex-direction:column;gap:.35rem;margin-top:2rem}
+.side nav a{color:var(--muted);text-decoration:none;padding:.35rem .75rem;border-left:2px solid var(--line);font-weight:500}
+.side nav a:hover,.side nav a.on{color:var(--ink);border-color:var(--accent)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);padding:.45rem .8rem;border-radius:999px;font:500 .9rem var(--body);cursor:pointer;align-self:flex-start}
+main{padding:3rem clamp(1.25rem,5vw,4rem) 4rem;min-width:0}
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font:700 clamp(1.6rem,3vw,2.1rem)/1.15 var(--head);margin-bottom:.4rem;letter-spacing:-.01em}
+.lead{color:var(--muted);margin-bottom:2rem;max-width:60ch}
+
+/* Hero */
+.hero{padding-top:1rem}
+.hero h1{font:800 clamp(2.8rem,8vw,5.6rem)/.98 var(--head);letter-spacing:-.035em;margin:1rem 0 1.25rem}
+.role{font:600 1.25rem var(--head);color:var(--link)}
+.hero p{max-width:58ch;color:var(--muted);font-size:1.15rem}
+.hero-row{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;margin-top:2rem}
+.photo{width:9.5rem;height:9.5rem;border-radius:50%;background:var(--tag);border:1px solid var(--line);display:grid;place-items:center;font:800 3rem var(--head);color:var(--link);overflow:hidden;flex:none}
+.photo img{width:100%;height:100%;object-fit:cover}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:.5rem;text-decoration:none;font-weight:600;border:1px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.alt{color:var(--link);border-color:var(--accent);background:var(--surface)}
+.btn:hover{filter:brightness(1.1)}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.75rem 2rem}
+.skills h3{font:700 1rem var(--head);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}
+.chips li{background:var(--tag);padding:.2rem .65rem;border-radius:.35rem;font-size:.92rem}
+
+/* Projects */
+.project{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:2rem 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;min-height:14rem;display:grid;place-items:center;color:var(--muted);font-size:.95rem;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+.project h3{font:700 1.5rem/1.2 var(--head);margin-bottom:.6rem}
+.project p{margin:.8rem 0}
+.project h4{font:700 .95rem var(--head);margin:1rem 0 .3rem}
+.project ul{padding-left:1.1rem;color:var(--muted)}
+.project li{margin:.25rem 0}
+.links{display:flex;gap:1.25rem;margin-top:1rem;font-weight:600}
+
+/* Timeline */
+.tl{display:grid;gap:2rem}
+.item{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem}
+.date{color:var(--muted);font-size:.95rem;padding-top:.2rem}
+.item h3{font:700 1.2rem var(--head)}
+.org{color:var(--link);font-weight:500;margin-bottom:.5rem}
+.item ul{padding-left:1.1rem;color:var(--muted)}
+.item li{margin:.3rem 0}
+
+/* Certificates */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem}
+.cert h3{font:700 1rem/1.3 var(--head)}
+.cert p{color:var(--muted);font-size:.92rem;margin:.2rem 0 .6rem}
+
+footer{padding-top:2rem;color:var(--muted);font-size:.95rem}
+
+/* Mobile */
+@media (max-width:56rem){
+  .shell{display:block}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:.75rem;padding:1rem 1.25rem;border-right:0;border-bottom:1px solid var(--line)}
+  .side nav{flex-direction:row;flex-wrap:wrap;margin:0;gap:.25rem;order:3;width:100%}
+  .side nav a{border-left:0;border-bottom:2px solid var(--line);padding:.25rem .5rem}
+  .theme{margin-left:auto}
+  .project,.item{grid-template-columns:1fr;gap:.75rem}
+}
+.photo{border-radius:1rem;width:9rem;height:10rem}
+.shot{align-self:start}
+.shot img{height:auto;object-fit:contain}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.75rem;margin:1rem 0}
+.metrics div{border-left:3px solid var(--accent);padding-left:.7rem}
+.metrics b{display:block;font:800 1.35rem/1.1 var(--head)}
+.metrics span{font-size:.85rem;color:var(--muted)}
+.side{background:linear-gradient(180deg,var(--pink),var(--lav) 55%,var(--sky))}
+.side nav a{border-color:rgba(61,59,82,.18)}
+.side nav a:hover,.side nav a.on{border-color:var(--link);color:var(--ink)}
+.chips li{color:var(--ink)}
+.chips li:nth-child(4n+1){background:var(--pink)}
+.chips li:nth-child(4n+2){background:var(--mint)}
+.chips li:nth-child(4n+3){background:var(--peach)}
+.chips li:nth-child(4n+4){background:var(--sky)}
+.shot{background:var(--lav)}
+.metrics div{border-left-color:#F2A7B8}
+.cert,.shot{box-shadow:0 2px 10px rgba(120,100,160,.08)}
+@media (max-width:56rem){.side{background:linear-gradient(90deg,var(--pink),var(--lav),var(--sky))}}
+
+/* ============================================================
+   ANIMASI (Lenis + GSAP)
+   ============================================================ */
+/* Lenis: wajib agar smooth scroll tidak bentrok dengan CSS */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Judul muncul per kata (dibuat oleh script.js) */
+.word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.word{display:inline-block;will-change:transform}
